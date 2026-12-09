@@ -3,9 +3,10 @@
 Legend: ✅ implemented and verified on this VM · 🟡 implemented, real verification still pending · ⬜ not done
 
 The root helper is installed (`/usr/local/libexec/lac/lac-helper`, sudo rule `/etc/sudoers.d/lac-helper`) and
-`scripts/verify_privileged.py` was run against it on 2026-12-04 (see VERIFICATION.md). The last core change
-(ufw delete-by-spec fix) makes the installed helper **outdated** until `sudo bash scripts/setup-privileged.sh` is
-re-run; the UI shows this in a banner.
+`scripts/verify_privileged.py` was run against it on 2026-12-04 (see VERIFICATION.md). It was re-installed
+after the last core change (ufw delete-by-spec fix): on 2026-12-09 `./run.sh status` reports
+`current: True` (helper and app core version `67d1e1e04aad41da`). Whenever `lac/core` changes again the helper
+becomes outdated until `sudo bash scripts/setup-privileged.sh` is re-run; the UI shows this in a banner.
 
 | # | Area | GUI | Actions (registry) | Verified | Notes |
 |---|---|---|---|---|---|
@@ -14,7 +15,7 @@ re-run; the UI shows this in a banner.
 | 3 | Groups | ✅ | create, modify, delete, add/remove member, set primary group | ✅ via helper | primary-group member removal refused with explanation ✅ |
 | 4 | Files & Permissions | ✅ | chmod (rwx/special/octal/symbolic), chown, chgrp, mkdir, touch, rename, delete | ✅ own files (browser e2e) · ✅ other owners via helper (chown/chmod) | stat/ls verification |
 | 5 | Network | ✅ | modify (IPv4/DNS/MTU), up, down, add dummy/ethernet, delete, read netplan | ✅ dummy profile add/up/down/delete; default route unchanged | rollback for modify/up/down; default-route profile needs retype, deleting it is denied |
-| 6 | Firewall | ✅ | ufw enable/disable/rule add/delete/default, nft table/rule (inet lac_filter), read all | ✅ read via helper · 🟡 rule add/delete re-run pending (helper outdated after fix) | delete-by-spec KeyError found by verification and fixed (+ test) |
+| 6 | Firewall | ✅ | ufw enable/disable/rule add/delete/default, nft table/rule (inet lac_filter), read all | ✅ read via helper · 🟡 rule add/delete re-run pending (helper is current; verification not re-run yet) | delete-by-spec KeyError found by verification and fixed (+ test) |
 | 7 | Processes & Ports | ✅ | kill (signals) | ✅ read · 🟡 kill of others' processes | |
 | 8 | Services | ✅ | start/stop/restart/reload/enable/disable | ✅ on `lac-test-sleep.service` | |
 | 9 | Logs | ✅ | — (read) | ✅ journalctl filters, /var/log files | |
@@ -38,8 +39,8 @@ browser e2e ✅ · unprivileged verification 22/22 · privileged verification 28
 auto-rollback) + 9/9 (storage, LUKS).
 
 ## Next steps
-1. User re-runs `sudo bash scripts/setup-privileged.sh` (helper outdated after the firewall fix), then
-   `.venv/bin/python scripts/verify_privileged.py --only firewall`. This also removes the `allow in 9999/tcp`
+1. Run `.venv/bin/python scripts/verify_privileged.py --only firewall` (the helper is already current, so
+   no re-install is needed first). This also removes the `allow in 9999/tcp`
    test rule that may remain in `/etc/ufw/user.rules` from the interrupted run (UFW is inactive, so it has no effect).
 2. Optional: screenshot the interactive web terminal session and modal/drawer states in both themes.
 

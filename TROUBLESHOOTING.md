@@ -30,8 +30,8 @@
 - [AI-PITFALL] Verification checks of privileged actions must run inside the helper when they read
   root-only data (`passwd -S`, `ufw status`), otherwise they "fail" for permission reasons.
 - [AI-PITFALL] `pkill -f "lac serve"` from a shell whose own command line contains that text kills the shell itself.
-- [AI-PITFALL] Never test firewall/network changes on `ens32`, the default route or outbound rules of the
-  dev VM; use `lac-test-dummy0` and port 9999 — and never *enable* UFW on a remote VM without an SSH allow rule.
+- [AI-PITFALL] Never test firewall/network changes on the management interface (the one carrying the default
+  route, e.g. `ens32`/`enp0s3`), the default route or outbound rules of the dev VM; use `lac-test-dummy0` and port 9999 — and never *enable* UFW on a remote VM without an SSH allow rule.
 - [AI-PITFALL] `sudo -n` without a configured rule fails: don't try to bypass it. Collect root steps in
   `scripts/setup-privileged.sh` for the user to run once.
 

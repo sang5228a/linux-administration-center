@@ -66,7 +66,8 @@ tests/                     pytest (core, archive, web, helper protocol)
 - Don't restrict features to demo names; use the `lac-test-` prefix for test objects, and clean them up.
 
 ## Don't cut off the dev VM
-Never change the default route, DNS, `ens32` or outbound firewall for tests. Use dummy NM profiles
+Never change the default route, DNS, the management interface (the NIC carrying the default route;
+`ip route show default` shows it) or outbound firewall for tests. Use dummy NM profiles
 (`lac-test-dummy0`), UFW rules on test ports (e.g. 9999/tcp), and loop images for storage/LUKS.
 Network/firewall actions have a `rollback` spec → auto-revert after N seconds unless confirmed.
 
