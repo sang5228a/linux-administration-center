@@ -69,3 +69,35 @@ Ubuntu 22.04.5, Python 3.10에서 운영 DB와 분리한 데이터 디렉터리�
 | 회귀 검사 | pytest 51개 통과. i18n 593개 사용 키 중 누락 0개. 기존 개발 이력의 내부 주소를 확인하고 공개용 트리에서 제거. 테스트용 암호 문자열은 운영 인증 정보와 독립적 |
 
 새 clone 검증은 같은 Ubuntu 호스트에서 진행했다. OS 기본 패키지가 빠진 VM에서의 apt 설치, 공개 원격 커밋에서 시작하는 설치, 다른 Ubuntu 버전은 별도 검증 대상이다.
+
+## 새 Ubuntu VM 클린 설치 검증 (2026-12-09 기록)
+
+환경: Ubuntu 22.04.5 LTS, 커널 6.8.0-149-generic.
+
+이전 개발 VM과 별개인 **새 Ubuntu VM**에서 클린 설치부터 제거까지 실행한 결과다. 테스트 객체는 `lac-test-*` 이름만 사용했다.
+결과는 사용자가 VM에서 실행하고 보고한 것을 옮겨 적은 것이며, 이 문서를 작성한 개발 VM에서 다시 실행한 것이 아니다.
+
+| 검증 항목 | 명령 | 결과 |
+|---|---|---|
+| 클린 설치 | 새 VM에서 clone 후 `./install.sh` | ✅ |
+| 단위·통합 테스트 | `.venv/bin/python -m pytest -q tests` | ✅ 51 passed |
+| 일반 권한 실제 동작 | `scripts/verify_unprivileged.py` | ✅ 22/22 |
+| 특권 실제 동작 (헬퍼 경유) | `sudo bash scripts/setup-privileged.sh` 후 `scripts/verify_privileged.py` | ✅ 42/42 — **방화벽 규칙**(테스트 포트 9999/tcp)과 네트워크 자동 롤백 포함 |
+| 사용자 서비스 설치 | `./install.sh --service` | ✅ |
+| 업데이트 | `./update.sh` | ✅ 백업 생성(0600), 새 커밋 반영, 서비스 active 확인. 업데이트 후 관리자 로그인 유지는 미확인 |
+| 제거 (기본) | `./uninstall.sh` | ✅ |
+| 제거 + 특권 구성 제거 | `./uninstall.sh --purge-privileged` | ✅ |
+| 제거 + 데이터 삭제 | `./uninstall.sh --purge-data` | ✅ 삭제 동작 확인. `delete` 확인 질문의 취소 경로는 미확인 |
+
+이로써 2026-12-04 기록의 🟡 방화벽 섹션(`KeyError: 'comment'` 수정 후 재실행 대기)은 수정된 코드로 통과했다.
+이전 개발 VM의 `/etc/ufw/user.rules`에 남았을 수 있는 `allow in 9999/tcp` 규칙은 이 VM과 무관하므로 그대로 남아 있을 수 있다.
+
+### 이번 VM에서 검증하지 않은 것
+| 항목 | 상태 |
+|---|---|
+| 방화벽 자동 롤백 | 🟡 미실행 (네트워크 자동 롤백만 실행됨) |
+| 다른 사용자 프로세스 종료 (`process.kill`, 헬퍼 경유) | 🟡 미실행 |
+| 패키지 설치/제거 | 🟡 미실행 (시스템을 바꾸므로) |
+| 웹 터미널 | 🟡 이 VM에서는 미실행. 이전 기록: 재인증 테스트, 2026-12-07 브라우저 PTY 배너 수신 |
+| `update.sh` 후 관리자 로그인 유지 | 🟡 미확인 |
+| `uninstall.sh --purge-data`의 `delete` 확인 질문 취소 경로 | 🟡 미확인 |

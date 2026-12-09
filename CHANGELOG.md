@@ -19,13 +19,22 @@ versions follow [Semantic Versioning](https://semver.org/). Dates are in KST (UT
 - `SECURITY.md` and `PERMISSIONS.md`.
 
 ### Changed
-- `PROJECT_STATUS.md`: the installed helper is current again; firewall rule add/delete re-verification is still pending.
+- `PROJECT_STATUS.md`: the installed helper is current again.
 - `CLAUDE.md`, `TROUBLESHOOTING.md`: describe the management interface generically instead of naming `ens32`.
 - `.gitignore`: `backups/` and Python packaging artifacts.
+- `VERIFICATION.md`, `PROJECT_STATUS.md`: record the fresh-VM verification (2026-12-09).
+
+### Verified (fresh Ubuntu 22.04 VM, 2026-12-09)
+- Clean install, `pytest` 51 passed, `verify_unprivileged.py` 22/22, `verify_privileged.py` 42/42 including
+  firewall rule add/delete (previously pending after the delete-by-spec fix) and network auto-rollback.
+- `install.sh --service`; `uninstall.sh` (default, `--purge-privileged`).
+- `update.sh`: backup created (mode 0600), new commit applied, user service active afterwards.
+- `uninstall.sh --purge-data`: deletion works.
 
 ### Not yet verified
-- `update.sh`, `uninstall.sh`, `scripts/uninstall-privileged.sh` and `install.sh --service` have only passed
-  `bash -n`; they still have to be run in the fresh-VM installation test.
+- Firewall auto-rollback, killing another user's process, package install/remove, web terminal (not run on the fresh VM).
+- `update.sh`: that the admin login still works after the update.
+- `uninstall.sh --purge-data`: the cancel path of the `delete` confirmation prompt.
 
 ## [0.1.0] - 2026-12-07
 
