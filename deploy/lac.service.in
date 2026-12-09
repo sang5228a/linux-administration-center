@@ -1,0 +1,20 @@
+# systemd *user* unit for LAC (template).
+# Do not copy this file by hand: `./install.sh --service` replaces @PROJECT_DIR@ with the real project path
+# and writes ~/.config/systemd/user/lac.service. LAC must never run as root, so this is not a system unit.
+[Unit]
+Description=Linux Administration Center (web UI on 127.0.0.1)
+Documentation=https://github.com/hacknyang-back/linux-administration-center
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=@PROJECT_DIR@
+ExecStart="@PROJECT_DIR@/.venv/bin/python" -m lac serve
+# Port/host come from ~/.config/lac/config.json or `systemctl --user edit lac` (Environment=LAC_PORT=...).
+# LAC refuses any host other than 127.0.0.1.
+Restart=on-failure
+RestartSec=3
+# NoNewPrivileges is deliberately not set: privileged actions call `sudo -n` for the LAC helper.
+
+[Install]
+WantedBy=default.target
