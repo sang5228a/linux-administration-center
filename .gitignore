@@ -12,3 +12,5 @@ secrets*
 *.pem
 screenshots/tmp/
 node_modules/
+# local file backups made while editing (never published)
+backups/
