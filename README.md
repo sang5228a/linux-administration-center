@@ -9,8 +9,9 @@
     <img src="https://img.shields.io/badge/FastAPI-Web_%2B_Textual_TUI-009688?logo=fastapi&logoColor=white" alt="FastAPI 웹과 Textual TUI">
     <img src="https://img.shields.io/badge/한국어_%2F_English-Light_%2F_Dark-3EC08A" alt="한국어와 영어, 라이트와 다크 테마">
     <img src="https://img.shields.io/badge/bind-127.0.0.1%3A8000-555" alt="기본 주소 127.0.0.1:8000">
+    <img src="https://img.shields.io/badge/License-Apache_2.0-D22128" alt="라이선스 Apache-2.0">
   </p>
-  <p><a href="#미리보기--실행--검증">작업 흐름</a> · <a href="#화면-둘러보기">화면 둘러보기</a> · <a href="#안전한-구조">안전한 구조</a> · <a href="#빠른-시작">빠른 시작</a> · <a href="#접속과-인증">접속과 인증</a> · <a href="#업데이트">업데이트</a></p>
+  <p><a href="#미리보기--실행--검증">작업 흐름</a> · <a href="#화면-둘러보기">화면 둘러보기</a> · <a href="#안전한-구조">안전한 구조</a> · <a href="#빠른-시작">빠른 시작</a> · <a href="#접속과-인증">접속과 인증</a> · <a href="#업데이트">업데이트</a> · <a href="#기능-전체-목록">기능 전체 목록</a> · <a href="#검증-현황">검증 현황</a> · <a href="#라이선스">라이선스</a></p>
 </div>
 
 > [!NOTE]
@@ -142,6 +143,23 @@ cd linux-administration-center
 
 설치 스크립트는 프로젝트 안에 Python 가상환경을 만들고 의존성을 설치합니다. Ubuntu의 가상환경 패키지가 빠져 있으면 그 패키지를 설치할 때만 sudo를 사용합니다. Claude Code, Codex CLI, Node.js는 필요하지 않습니다.
 
+### 설치와 운영 요약
+
+모든 스크립트는 프로젝트 디렉터리에서 일반 사용자로 실행합니다. sudo가 필요한 단계는 따로 표시했습니다.
+
+| 할 일 | 명령 | 하는 일 |
+|---|---|---|
+| 설치 | `./install.sh` | 프로젝트 안 `.venv`에 의존성을 설치합니다. `--with-tests`를 붙이면 테스트 의존성과 Playwright Chromium도 설치합니다 |
+| 실행 | `./run.sh` | 포그라운드로 `127.0.0.1:8000`에서 실행합니다. 종료는 Ctrl+C |
+| 상시 실행 (선택) | `./install.sh --service` | [`deploy/lac.service.in`](deploy/lac.service.in)으로 systemd **사용자** 유닛 `~/.config/systemd/user/lac.service`를 만듭니다. 시작은 `systemctl --user enable --now lac.service`. root 서비스는 만들지 않습니다 |
+| 시스템 변경 권한 (선택, sudo) | `sudo bash scripts/setup-privileged.sh` | root 소유 헬퍼, 전용 sudo 규칙, 테스트 유닛을 설치합니다 ([시스템 변경 권한](#시스템-변경-권한)) |
+| 업데이트 | `./update.sh` | 로컬 변경이 있으면 중단 → 데이터·설정을 `~/lac-backups`에 본인만 읽을 수 있는 tar.gz로 백업 → `git pull --ff-only` → `./install.sh` → 헬퍼가 이전 버전이면 안내 → 사용자 서비스가 실행 중이면 재시작 |
+| 제거 | `./uninstall.sh` | 사용자 서비스와 `.venv`를 지웁니다. 데이터와 설정은 남깁니다 |
+| 제거 + 데이터 | `./uninstall.sh --purge-data` | 데이터 디렉터리와 설정 파일까지 지웁니다. `delete`를 입력해야 진행합니다 |
+| 제거 + 권한 구성 (sudo) | `./uninstall.sh --purge-privileged` | 헬퍼, sudo 규칙, 테스트 유닛을 [`scripts/uninstall-privileged.sh`](scripts/uninstall-privileged.sh)로 지웁니다. apt 패키지는 남깁니다 |
+
+제거 스크립트는 소스 디렉터리 자체는 지우지 않습니다.
+
 ## 접속과 인증
 
 1. LAC를 실행한 Ubuntu의 브라우저에서 **http://127.0.0.1:8000** 을 엽니다. 포트를 바꿨으면 터미널에 표시된 주소를 사용합니다.
@@ -219,6 +237,33 @@ sudo bash scripts/setup-privileged.sh
 
 화면은 한국어/영어, 라이트/다크 테마를 지원하며 좁은 화면에서도 동작합니다.
 
+## 검증 현황
+
+2026-12-09에 새 Ubuntu 22.04.5 VM(커널 6.8.0-149-generic)에서 클린 설치부터 제거까지 실행한 결과입니다. 테스트 객체는 `lac-test-*` 이름만 사용했습니다.
+**이 결과는 사용자가 VM에서 직접 실행하고 보고한 내용을 [VERIFICATION.md](VERIFICATION.md)에 옮겨 적은 것**이며, 기록을 작성한 개발 VM에서 다시 실행한 것은 아닙니다.
+
+| ✅ 확인됨 | 🟡 아직 확인하지 않음 |
+|---|---|
+| 클린 설치: clone 후 `./install.sh` | 방화벽 자동 롤백 (네트워크 자동 롤백만 실행) |
+| 단위·통합 테스트: `pytest` 51 passed | 다른 사용자 프로세스 종료 (`process.kill`, 헬퍼 경유) |
+| 일반 권한 실제 동작: `scripts/verify_unprivileged.py` 22/22 | 패키지 설치·제거 (시스템을 바꾸므로 실행하지 않음) |
+| 특권 실제 동작: `scripts/verify_privileged.py` 42/42, 방화벽 규칙(테스트 포트 9999/tcp)과 네트워크 자동 롤백 포함 | 웹 터미널 (이 VM에서는 실행하지 않음. 이전 기록: 2026-12-07 브라우저에서 PTY 배너 수신) |
+| 사용자 서비스 설치: `./install.sh --service` | `./update.sh` 후 관리자 로그인 유지 |
+| 업데이트: `./update.sh` 백업 생성(0600), 새 커밋 반영, 서비스 active | `./uninstall.sh --purge-data`의 `delete` 확인 질문 취소 경로 |
+| 제거: `./uninstall.sh` 기본, `--purge-privileged`, `--purge-data`(삭제 동작) | |
+
+기능별 구현·검증 상태는 [PROJECT_STATUS.md](PROJECT_STATUS.md)에 있습니다.
+
+## 이 포크에서 한 일
+
+원본에서 갈라진 뒤(커밋 `720f65f`) 이 저장소에서 추가하거나 바꾼 것입니다. 전체 목록은 [NOTICE](NOTICE)와 [CHANGELOG.md](CHANGELOG.md)에 있습니다.
+
+- **배포 스크립트**: [`install.sh`](install.sh) `--service`, [`update.sh`](update.sh), [`uninstall.sh`](uninstall.sh), [`scripts/uninstall-privileged.sh`](scripts/uninstall-privileged.sh), [`deploy/lac.service.in`](deploy/lac.service.in), [`pyproject.toml`](pyproject.toml), [`SECURITY.md`](SECURITY.md), [`PERMISSIONS.md`](PERMISSIONS.md) ([91bfe1c](https://github.com/sang5228a/linux-administration-center/commit/91bfe1c))
+- **새 Ubuntu VM 검증 기록**: [`VERIFICATION.md`](VERIFICATION.md), [`PROJECT_STATUS.md`](PROJECT_STATUS.md), [`CHANGELOG.md`](CHANGELOG.md) ([925f34e](https://github.com/sang5228a/linux-administration-center/commit/925f34e))
+- **스크린샷 교체**: [`docs/screenshots/`](docs/screenshots) 18장 ([dde7eaf](https://github.com/sang5228a/linux-administration-center/commit/dde7eaf)), 촬영·합성 스크립트 [`scripts/compose_readme_shots.py`](scripts/compose_readme_shots.py)와 `scripts/e2e_ui.py`의 `LAC_E2E_DIR` ([9d344f4](https://github.com/sang5228a/linux-administration-center/commit/9d344f4)), [`scripts/screenshots_extra.py`](scripts/screenshots_extra.py) ([75206e9](https://github.com/sang5228a/linux-administration-center/commit/75206e9))
+- **특정 NIC 이름 제거**: 문서와 방화벽 인터페이스 입력칸 예시에서 `ens32`를 일반적인 표현으로 교체 ([7428f82](https://github.com/sang5228a/linux-administration-center/commit/7428f82), [9d344f4](https://github.com/sang5228a/linux-administration-center/commit/9d344f4))
+- **라이선스 정렬**: [`LICENSE`](LICENSE)를 원본과 같은 Apache-2.0으로, [`NOTICE`](NOTICE) 추가, [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 수정 ([1652418](https://github.com/sang5228a/linux-administration-center/commit/1652418)), 저장소 주소를 이 포크로 변경 ([bcdd006](https://github.com/sang5228a/linux-administration-center/commit/bcdd006))
+
 ## 오류 해결과 제한 사항
 
 - **설치가 중단될 때** — 패키지 저장소와 PyPI에 접속 가능한지 확인한 뒤 같은 디렉터리에서 `./install.sh`를 다시 실행하세요. sudo 권한이 없고 가상환경 모듈이 빠졌다면 시스템 관리자에게 `python3-venv` 설치를 요청하세요.
@@ -237,4 +282,8 @@ sudo bash scripts/setup-privileged.sh
 
 <br clear="left">
 
-스크린샷은 별도 데이터 디렉터리에서 실행한 LAC의 실제 화면입니다(Ubuntu 22.04.5 VM, `lac-test-` 접두사의 임시 파일 사용). 촬영한 VM의 권한 헬퍼가 이전 버전이어서 표시되던 "헬퍼 갱신 필요" 안내 띠는 캡처에서 숨겼고, 대시보드의 상태 점검에는 그 상태가 그대로 남아 있습니다. 첫 화면과 작업 흐름, 테마 비교 이미지는 실제 캡처를 잘라 배치한 것입니다.
+스크린샷은 LAC의 실제 화면입니다. 명령 팔레트와 웹 터미널을 뺀 화면은 테스트용 Ubuntu 22.04.5 VM(호스트 이름 `lac-test`)에서 새로 촬영했습니다. 이 VM에는 권한 헬퍼가 설치되어 있어 화면에 "권한 헬퍼 준비됨"이 표시됩니다. 네트워크 화면의 IP·MAC 주소는 단색 박스로 가렸습니다. 작업 흐름 화면은 `/tmp/lac-demo`의 테스트 파일로 실행한 것이고, 감사 이력 화면에는 그 실행 기록 2건이 남아 있습니다. 첫 화면, 작업 흐름, 테마 비교 이미지는 실제 캡처를 [`scripts/compose_readme_shots.py`](scripts/compose_readme_shots.py)로 잘라 배치한 것입니다. 명령 팔레트와 웹 터미널 화면은 이전 개발 VM에서 찍은 캡처입니다.
+
+## 라이선스
+
+[Apache License 2.0](LICENSE)입니다. 원본과 같은 라이선스이며, 저작권 표시와 이 포크의 수정 내역은 [NOTICE](NOTICE)에 있습니다. 함께 배포하는 xterm.js(MIT)와 JetBrains Mono·Pretendard 글꼴(SIL OFL 1.1)은 각자의 라이선스를 따릅니다([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
