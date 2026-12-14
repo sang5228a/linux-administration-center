@@ -6,7 +6,8 @@ versions follow [Semantic Versioning](https://semver.org/). Dates are in KST (UT
 ## [Unreleased]
 
 ### Added
-- `LICENSE` (MIT) and `THIRD_PARTY_NOTICES.md` listing the bundled xterm.js (MIT) and the JetBrains Mono and
+- `LICENSE` (Apache-2.0, the same as upstream), `NOTICE` (upstream text plus this fork's modifications) and
+  `THIRD_PARTY_NOTICES.md` listing the bundled xterm.js (MIT) and the JetBrains Mono and
   Pretendard fonts (SIL OFL 1.1, full license texts in `lac/static/vendor/fonts/`).
 - `pyproject.toml` with project metadata, the `lac` console script and the same pinned dependencies as
   `requirements.txt`. `install.sh` still installs from `requirements.txt`.

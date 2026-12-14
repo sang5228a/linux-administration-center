@@ -13,6 +13,10 @@
   <p><a href="#미리보기--실행--검증">작업 흐름</a> · <a href="#화면-둘러보기">화면 둘러보기</a> · <a href="#안전한-구조">안전한 구조</a> · <a href="#빠른-시작">빠른 시작</a> · <a href="#접속과-인증">접속과 인증</a> · <a href="#업데이트">업데이트</a></p>
 </div>
 
+> [!NOTE]
+> 이 저장소는 [hacknyang-back/linux-administration-center](https://github.com/hacknyang-back/linux-administration-center)를 2026-12-07 시점(커밋 `720f65f`)에서 포크한 것입니다. 원본은 그 뒤 v1.0.1, v1.1.0으로 개발이 이어졌지만, 그 변경은 이 포크에 반영되지 않았습니다.
+> 이 포크에서 바꾼 것은 배포 스크립트, 클린 Ubuntu VM 검증 기록, 스크린샷 교체입니다. 라이선스는 원본과 같은 Apache-2.0입니다([LICENSE](LICENSE), [NOTICE](NOTICE)).
+
 <br>
 
 ![라이트 테마 한국어 대시보드와 다크 테마 영어 대시보드를 겹쳐 놓은 LAC 화면. CPU·메모리·디스크·네트워크 실측 지표와 시간대별 그래프를 표시한다.](docs/screenshots/hero.webp)

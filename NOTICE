@@ -1,0 +1,26 @@
+HackNyang LAC (Linux Administration Center)
+Copyright 2026 HackNyang
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Bundled third-party components keep their own licenses:
+- xterm.js and xterm-addon-fit (MIT)      lac/static/vendor/LICENSE.xterm
+- CodeMirror 6 and Lezer (MIT)            lac/static/vendor/codemirror/LICENSE
+- JetBrains Mono font (SIL OFL 1.1)       lac/static/vendor/fonts/LICENSE.JetBrainsMono.txt
+- Pretendard font (SIL OFL 1.1)           lac/static/vendor/fonts/LICENSE.Pretendard.txt
+
+----------------------------------------------------------------------
+Modifications by sang5228a
+
+This repository is a fork of hacknyang-back/linux-administration-center
+taken at commit 720f65f (2026-12-07). Changes made in this fork:
+- install.sh (--service option), update.sh, uninstall.sh and
+  scripts/uninstall-privileged.sh
+- deploy/lac.service.in (systemd user unit template)
+- pyproject.toml
+- Clean Ubuntu 22.04 VM verification records (VERIFICATION.md,
+  PROJECT_STATUS.md, CHANGELOG.md)
+- Replaced screenshots in docs/screenshots/, scripts/screenshots_extra.py
+  and scripts/compose_readme_shots.py
+
+Note: the upstream NOTICE above lists CodeMirror 6 and Lezer. This fork was taken before CodeMirror was added upstream and does not bundle it (lac/static/vendor/codemirror/ does not exist here).

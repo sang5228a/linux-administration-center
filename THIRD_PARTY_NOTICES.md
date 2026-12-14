@@ -1,7 +1,7 @@
 # Third-party notices
 
-LAC itself is MIT-licensed (see `LICENSE`). The following files are bundled unmodified and keep their own
-licenses. The full license texts ship next to the files.
+LAC itself is licensed under the Apache License 2.0 (see `LICENSE` and `NOTICE`). The following files are
+bundled unmodified and keep their own licenses. The full license texts ship next to the files.
 
 | Component | Files | License | License text |
 |---|---|---|---|

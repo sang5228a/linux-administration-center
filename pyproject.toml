@@ -10,10 +10,10 @@ version = "0.1.0"
 description = "Educational web GUI and TUI for administering one Ubuntu 22.04 Desktop machine"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = { text = "Apache-2.0" }
 authors = [{ name = "HackNyang" }]
 classifiers = [
-  "License :: OSI Approved :: MIT License",
+  "License :: OSI Approved :: Apache Software License",
   "Operating System :: POSIX :: Linux",
   "Programming Language :: Python :: 3.10",
   "Framework :: FastAPI",
