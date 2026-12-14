@@ -1,14 +1,23 @@
 #!/usr/bin/env python3
 """Browser end-to-end check of priority flows on lac-test files (no root needed):
-chmod via the permissions explorer, ZIP-AES creation via the compression page. usage: LAC_PASS=... e2e_ui.py OUTDIR"""
+chmod via the permissions explorer, ZIP-AES creation via the compression page. usage: LAC_PASS=... e2e_ui.py OUTDIR
+LAC_E2E_DIR=/path: use that (new or empty) folder as the fixture instead of a random /tmp/lac-test-ui-* one;
+it is left in place afterwards."""
 import os, sys, stat, zipfile, tempfile, secrets
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from screenshots import login, URL
 
-fixture = tempfile.TemporaryDirectory(prefix="lac-test-ui-")
-BASE = fixture.name
+if os.environ.get("LAC_E2E_DIR"):
+    fixture = None
+    BASE = os.path.abspath(os.environ["LAC_E2E_DIR"])
+    os.makedirs(BASE, exist_ok=True)
+    if os.listdir(BASE):
+        sys.exit(f"LAC_E2E_DIR {BASE} is not empty")
+else:
+    fixture = tempfile.TemporaryDirectory(prefix="lac-test-ui-")
+    BASE = fixture.name
 out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
 os.makedirs(f"{BASE}/docs"); Path(BASE, "docs", "note.txt").write_text("lac e2e\n")  # fresh lac-test fixture
 Path(BASE, "lac-test-file.txt").write_text("lac e2e test\n"); os.chmod(f"{BASE}/lac-test-file.txt", 0o644)
@@ -55,4 +64,5 @@ with sync_playwright() as p:
     print("page errors:", errors)
     assert not errors
     b.close()
-fixture.cleanup()
+if fixture:
+    fixture.cleanup()

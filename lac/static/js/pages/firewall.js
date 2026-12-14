@@ -92,7 +92,7 @@ export async function render(root, ctx) {
         { name: 'proto', label: t('fw.proto'), type: 'select', options: ['tcp', 'udp', 'any'].map(x => ({ value: x, label: x })) },
         { name: 'port', label: t('fw.port'), placeholder: '9999 or 9000:9010' },
         { name: 'source', label: t('fw.from'), placeholder: 'any / 192.168.1.0/24' }, { name: 'destination', label: t('fw.to'), placeholder: 'any' },
-        { name: 'interface', label: t('fw.iface'), placeholder: 'ens32' }, { name: 'comment', label: t('fw.comment'), placeholder: 'lac test' }] });
+        { name: 'interface', label: t('fw.iface'), placeholder: 'enp0s3 (optional)' }, { name: 'comment', label: t('fw.comment'), placeholder: 'lac test' }] });
   }
   function setDefault() {
     runAction({ action: 'firewall.default', title: t('fw.defaults'), iconName: 'sliders', submitLabel: t('apply'), values: { direction: 'incoming', policy: 'deny' },

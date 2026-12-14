@@ -72,7 +72,7 @@ LAC는 Cockpit이나 Windows Admin Center처럼 브라우저에서 Linux를 관�
 
 | 네트워크 | 방화벽: UFW → iptables → nf_tables |
 | --- | --- |
-| [![lo와 ens32 인터페이스의 주소, MAC, MTU, 관리 상태를 보여 주는 네트워크 화면](docs/screenshots/network.webp)](docs/screenshots/network.webp) | [![UFW, iptables, nf_tables의 관계도와 UFW 상태 패널이 있는 다크 테마 방화벽 화면](docs/screenshots/firewall.webp)](docs/screenshots/firewall.webp) |
+| [![lo와 기본 경로 인터페이스의 주소, MAC, MTU, 관리 상태를 보여 주는 네트워크 화면(IP·MAC 가림)](docs/screenshots/network.webp)](docs/screenshots/network.webp) | [![UFW, iptables, nf_tables의 관계도와 UFW 상태 패널이 있는 다크 테마 방화벽 화면](docs/screenshots/firewall.webp)](docs/screenshots/firewall.webp) |
 
 ### 프로세스, 서비스, 로그, 패키지
 

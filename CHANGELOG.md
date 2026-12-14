@@ -17,11 +17,15 @@ versions follow [Semantic Versioning](https://semver.org/). Dates are in KST (UT
 - `uninstall.sh` (keeps data unless `--purge-data`, which requires typing `delete`) and
   `scripts/uninstall-privileged.sh` (removes exactly what `setup-privileged.sh` installed; apt packages are kept).
 - `SECURITY.md` and `PERMISSIONS.md`.
+- `scripts/compose_readme_shots.py`: composes the README hero, themes and workflow images from plain LAC
+  screenshots (dev-only, needs Pillow; not in `requirements.txt`).
+- `scripts/e2e_ui.py`: `LAC_E2E_DIR=/path` uses that new or empty folder as the fixture and leaves it in place.
 
 ### Changed
 - `PROJECT_STATUS.md`: the installed helper is current again.
 - `CLAUDE.md`, `TROUBLESHOOTING.md`: describe the management interface generically instead of naming `ens32`.
 - `.gitignore`: `backups/` and Python packaging artifacts.
+- Firewall page: the rule form's interface field placeholder is now `enp0s3 (optional)` instead of `ens32`.
 - `VERIFICATION.md`, `PROJECT_STATUS.md`: record the fresh-VM verification (2026-12-09).
 
 ### Verified (fresh Ubuntu 22.04 VM, 2026-12-09)

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Real verification of privileged actions through the installed root helper, on lac-test-* objects only.
-Safe for the dev VM: never touches ens32, the default route, DNS or outbound firewall; never enables UFW.
+Safe for the dev VM: never touches the management interface (the NIC carrying the default route), the default route,
+DNS or outbound firewall; never enables UFW.
 Everything created is removed at the end (also on failure).
 
 usage: .venv/bin/python scripts/verify_privileged.py [--only users,services,network,firewall,storage,luks,auto-rollback]
