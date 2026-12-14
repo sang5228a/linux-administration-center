@@ -38,6 +38,6 @@ Only the latest commit on `main` receives fixes.
 ## Reporting a vulnerability
 Please **do not open a public issue**. Use GitHub's private vulnerability reporting:
 *Security → Report a vulnerability* on
-<https://github.com/hacknyang-back/linux-administration-center>. Include the LAC commit, Ubuntu version,
+<https://github.com/sang5228a/linux-administration-center>. Include the LAC commit, Ubuntu version,
 steps to reproduce and the impact. Never include real passwords, private keys or unredacted logs from a
 production machine.

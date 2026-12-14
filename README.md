@@ -130,7 +130,7 @@ flowchart LR
 Ubuntu 22.04 Desktop의 일반 사용자 계정, Python 3.10, Git, 인터넷 연결, 최신 웹 브라우저가 필요합니다. Git이 없다면 먼저 `sudo apt update && sudo apt install git`을 실행하세요.
 
 ```bash
-git clone https://github.com/hacknyang-back/linux-administration-center.git
+git clone https://github.com/sang5228a/linux-administration-center.git
 cd linux-administration-center
 ./install.sh
 ./run.sh

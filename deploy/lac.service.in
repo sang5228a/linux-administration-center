@@ -3,7 +3,7 @@
 # and writes ~/.config/systemd/user/lac.service. LAC must never run as root, so this is not a system unit.
 [Unit]
 Description=Linux Administration Center (web UI on 127.0.0.1)
-Documentation=https://github.com/hacknyang-back/linux-administration-center
+Documentation=https://github.com/sang5228a/linux-administration-center
 After=network.target
 
 [Service]
