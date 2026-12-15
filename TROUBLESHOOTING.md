@@ -36,6 +36,8 @@
   `scripts/setup-privileged.sh` for the user to run once.
 
 ## Development
-- No system git/pip at first: git was unpacked user-locally (`~/.local/bin/git`), venv created with
-  `--without-pip` + get-pip.py (`install.sh` handles this).
+- Python venv support missing: `install.sh` checks for the `ensurepip` and `venv` modules and, only when one is missing, runs
+  `sudo apt-get update && sudo apt-get install -y python3-venv`; then it creates `.venv` with `python3 -m venv`.
+  (The first dev VM had no system git/pip: git was unpacked user-locally to `~/.local/bin/git` and the venv was made with
+  `--without-pip` + get-pip.py. `install.sh` no longer does this.)
 - Port 8000 busy: `ss -ltnp 'sport = :8000'`; stop the old server.

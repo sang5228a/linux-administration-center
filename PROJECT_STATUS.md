@@ -54,4 +54,4 @@ Details: VERIFICATION.md.
 
 ## 2026-12-07 배포 검수
 
-Ubuntu 22.04 Desktop용 포그라운드 실행 방식을 유지하고 일반 사용자 실행, loopback 바인딩, 포트 범위와 충돌 처리를 보강했다. 브라우저 최초 설정과 관리자 복구, 세션 폐기, 터미널 재인증, 재설치 후 기존 설정·계정·기록 보존을 점검했다. 새 로컬 clone과 이전 VM 기록의 검증 범위는 [검증 기록](VERIFICATION.md)에 구분했다. 공식 저장소에서의 최종 설치 검증은 공개 커밋 게시 후에 수행해야 한다.
+Ubuntu 22.04 Desktop용 포그라운드 실행 방식을 유지하고 일반 사용자 실행, loopback 바인딩, 포트 범위와 충돌 처리를 보강했다. 브라우저 최초 설정과 관리자 복구, 세션 폐기, 터미널 재인증, 재설치 후 기존 설정·계정·기록 보존을 점검했다. 새 로컬 clone과 이전 VM 기록의 검증 범위는 [검증 기록](VERIFICATION.md)에 구분했다. 이때 남겨 두었던 공개 저장소 기준 설치 검증은 2026-12-09에 새 Ubuntu 22.04.5 VM에서 `https://github.com/sang5228a/linux-administration-center.git`을 clone해 수행했다. 결과와 아직 확인하지 않은 항목은 위의 "Fresh Ubuntu 22.04 VM" 요약과 [검증 기록](VERIFICATION.md)에 있다.
