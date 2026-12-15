@@ -11,7 +11,7 @@
     <img src="https://img.shields.io/badge/bind-127.0.0.1%3A8000-555" alt="기본 주소 127.0.0.1:8000">
     <img src="https://img.shields.io/badge/License-Apache_2.0-D22128" alt="라이선스 Apache-2.0">
   </p>
-  <p><a href="#미리보기--실행--검증">작업 흐름</a> · <a href="#화면-둘러보기">화면 둘러보기</a> · <a href="#안전한-구조">안전한 구조</a> · <a href="#빠른-시작">빠른 시작</a> · <a href="#접속과-인증">접속과 인증</a> · <a href="#업데이트">업데이트</a> · <a href="#기능-전체-목록">기능 전체 목록</a> · <a href="#검증-현황">검증 현황</a> · <a href="#라이선스">라이선스</a></p>
+  <p><a href="#미리보기--실행--검증">작업 흐름</a> · <a href="#화면-둘러보기">화면 둘러보기</a> · <a href="#안전한-구조">안전한 구조</a> · <a href="#빠른-시작">빠른 시작</a> · <a href="#접속과-인증">접속과 인증</a> · <a href="#업데이트">업데이트</a> · <a href="#기능-전체-목록">기능 전체 목록</a> · <a href="#검증-현황">검증 현황</a> · <a href="docs/PORTFOLIO.md">포트폴리오</a> · <a href="#라이선스">라이선스</a></p>
 </div>
 
 > [!NOTE]
